@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daraz Redesign: UI/UX Assignment</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F7F6;--sf:#fff;--ink:#12251f;--mut:#5b6b65;--pri:#0F5B4A;--onpri:#fff;--acc:#F2A33A;--ln:#d7e0dc;--wf:#e3eae7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a16;--sf:#162620;--ink:#e8f0ec;--mut:#9fb2aa;--pri:#4fc3a1;--onpri:#06231b;--acc:#F2A33A;--ln:#27403a;--wf:#223630}}
+:root[data-theme="dark"]{--bg:#0e1a16;--sf:#162620;--ink:#e8f0ec;--mut:#9fb2aa;--pri:#4fc3a1;--onpri:#06231b;--acc:#F2A33A;--ln:#27403a;--wf:#223630}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Source Sans 3',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800}h2{font-size:1.7rem;margin-top:2.2rem}h3{font-size:1.15rem}
+.w{max-width:960px;margin:0 auto;padding:0 18px 60px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;gap:8px;padding:10px 18px;border-bottom:1px solid var(--ln);z-index:5;overflow-x:auto}
+nav a{padding:8px 16px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;white-space:nowrap}
+nav a.on{background:var(--pri);color:var(--onpri)}
+section{display:none}section.on{display:block}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.c{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:16px}
+.c p,.c ul{margin:.3em 0}ul{padding-left:1.1em}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw div{width:120px;border-radius:8px;overflow:hidden;border:1px solid var(--ln);background:var(--sf);font-size:.85rem}
+.sw i{display:block;height:54px}.sw span{display:block;padding:6px 8px}
+.ov{overflow-x:auto}
+.wf{background:var(--wf);border:2px dashed var(--mut);border-radius:6px;padding:8px;display:grid;gap:6px;font-size:.72rem;color:var(--mut);text-align:center}
+.wf b{display:flex;align-items:center;justify-content:center;background:var(--sf);border:1px solid var(--mut);border-radius:4px;min-height:26px;font-weight:400;padding:2px}
+.r3{grid-template-columns:repeat(3,1fr)}.r4{grid-template-columns:repeat(4,1fr)}.r2{grid-template-columns:1fr 1fr}.s{grid-column:1/-1}
+.btn{display:inline-block;background:var(--pri);color:var(--onpri);border:0;border-radius:8px;padding:10px 18px;font:600 1rem 'Source Sans 3',sans-serif;cursor:pointer}
+.btn.alt{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--ln);padding:8px;text-align:left;vertical-align:top}
+/* website mock */
+.site{background:var(--sf);border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.hd{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.logo{font:800 1.4rem 'Bricolage Grotesque',sans-serif;color:var(--pri)}
+.hd input{flex:1;min-width:160px;padding:10px 14px;border:1px solid var(--ln);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit}
+.cats{display:flex;gap:8px;padding:10px 16px;overflow-x:auto}.cats button{border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;white-space:nowrap}
+.cats button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.hero{margin:12px 16px;border-radius:12px;background:var(--pri);color:var(--onpri);padding:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.hero h2{margin:0 0 6px;font-size:1.9rem}.hero .btn{background:var(--acc);color:#2a1800}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:12px 16px 20px}
+.p{border:1px solid var(--ln);border-radius:10px;padding:10px;font-size:.92rem}
+.p i{display:block;height:90px;border-radius:8px;margin-bottom:8px}
+.p s{color:var(--mut);font-size:.8rem}.p strong{display:block}
+.tag{background:var(--acc);color:#2a1800;border-radius:4px;padding:0 6px;font-size:.75rem;font-weight:600}
+/* app mock */
+.ph{width:300px;height:560px;border:8px solid var(--ink);border-radius:34px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;margin:0 auto}
+.sc{flex:1;overflow:auto;padding:14px}.sc h3{margin:0 0 8px}
+.tb{display:flex;border-top:1px solid var(--ln);background:var(--sf)}
+.tb button{flex:1;border:0;background:none;padding:10px 0;color:var(--mut);font:600 .8rem 'Source Sans 3',sans-serif;cursor:pointer;min-height:48px}
+.tb button.on{color:var(--pri)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.bar{display:flex;align-items:center;gap:8px}
+.chip{display:inline-block;padding:4px 10px;border:1px solid var(--ln);border-radius:999px;font-size:.8rem;margin:0 4px 4px 0;background:var(--sf)}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><a href="#report">Report</a><a href="#website">Website redesign</a><a href="#app">Mobile app redesign</a></nav>
+<div class="w">
+
+<section id="report">
+<h1>Redesigning Daraz.pk</h1>
+<p>UI/UX assignment: website and mobile app redesign (designed as a Figma-style prototype). Original website: <a href="https://www.daraz.pk" target="_blank" rel="noopener">https://www.daraz.pk</a></p>
+
+<h2>1. Review of the existing website</h2>
+<div class="g">
+<div class="c"><h3>Strengths</h3><ul><li>Huge product range with clear category entry points.</li><li>Flash sales and vouchers create urgency and are familiar to local shoppers.</li><li>Local payment options such as cash on delivery.</li></ul></div>
+<div class="c"><h3>Weaknesses</h3><ul><li>Homepage is crowded: banners, vouchers, flash sales and categories all compete.</li><li>Many bright colours and tiny text reduce readability.</li><li>Product cards show too much at once (badges, ratings, discounts, stock).</li><li>Filters on search pages are hard to find on small screens.</li></ul></div>
+<div class="c"><h3>Areas for improvement</h3><ul><li>Clear visual hierarchy: one hero, then categories, then products.</li><li>Calmer palette with one strong action colour.</li><li>Larger tap targets and sticky search.</li><li>A shorter checkout with visible delivery cost and date.</li></ul></div>
+</div>
+
+<h2>2. Target audience and purpose</h2>
+<p>Young and middle-aged online shoppers in Pakistan, many on mid-range phones and mobile data. They want to find a product quickly, trust the price and delivery, and pay easily (including cash on delivery). The design goal is a fast, trustworthy and less cluttered shopping experience.</p>
+
+<h2>3. Wireframes (basic shapes and placeholders)</h2>
+<p>Layouts are ordered by user flow: search, browse, choose, buy.</p>
+<div class="g">
+<div class="c"><h3>Website homepage</h3>
+<div class="wf r4"><b class="s">Logo | Search bar | Account | Cart</b><b class="s">Category chips</b><b class="s" style="min-height:70px">Hero banner + main call to action</b><b>Product</b><b>Product</b><b>Product</b><b>Product</b><b class="s">Trust strip: COD, returns, delivery</b><b class="s">Footer</b></div></div>
+<div class="c"><h3>Product page</h3>
+<div class="wf r2"><b class="s">Header and search</b><b style="min-height:90px">Image gallery</b><b style="min-height:90px">Title, price, size, Add to cart</b><b class="s">Delivery and returns info</b><b class="s">Reviews</b></div></div>
+<div class="c"><h3>App: home, product, cart</h3>
+<div class="wf r3"><b class="s">Search</b><b class="s">Search</b><b class="s">Cart</b><b style="min-height:60px">Chips + banner</b><b style="min-height:60px">Photo + price</b><b style="min-height:60px">Item list</b><b class="s">Bottom tab bar</b><b class="s">Add to cart (sticky)</b><b class="s">Place order (sticky)</b></div></div>
+</div>
+
+<h2>4. Visual style</h2>
+<div class="sw">
+<div><i style="background:#0F5B4A"></i><span>Bazaar green<br>#0F5B4A, primary</span></div>
+<div><i style="background:#F2A33A"></i><span>Saffron<br>#F2A33A, deals</span></div>
+<div><i style="background:#F4F7F6"></i><span>Mist<br>#F4F7F6, page</span></div>
+<div><i style="background:#12251F"></i><span>Pine ink<br>#12251F, text</span></div>
+<div><i style="background:#D7E0DC"></i><span>Line<br>#D7E0DC, borders</span></div>
+</div>
+<div class="g" style="margin-top:14px">
+<div class="c"><h3>Typography</h3><p><strong>Bricolage Grotesque</strong> (semi-bold/extra-bold) for headings and prices. <strong>Source Sans 3</strong> for body text. Base size 17px, line height 1.6, headings 1.15.</p></div>
+<div class="c"><h3>Imagery</h3><p>Clean product photos on plain backgrounds, consistent square crops, rounded corners (8–12px). Deals use a saffron tag only, so offers stand out without noise.</p></div>
+<div class="c"><h3>Why this fits</h3><p>Green signals trust and payment safety; saffron is warm and local and is used only for deals. The original loud orange everywhere is reduced to one accent.</p></div>
+</div>
+
+<h2>5. UI components</h2>
+<div class="g">
+<div class="c"><h3>Buttons</h3><p><button class="btn">Add to cart</button> <button class="btn alt">Save for later</button></p><p>Primary action per screen, minimum height 44px.</p></div>
+<div class="c"><h3>Navigation</h3><p>Website: sticky header with search, category chips. App: bottom tab bar (Home, Categories, Cart, Account).</p></div>
+<div class="c"><h3>Forms</h3><p>Checkout fields with labels above inputs, inline error text that says how to fix the problem, and saved addresses.</p></div>
+<div class="c"><h3>Cards and tags</h3><p>Product card: photo, name, price, one tag such as <span class="tag">Deal</span>. Ratings appear on the product page.</p></div>
+</div>
+
+<h2>6. Changes made (summary)</h2>
+<div class="ov"><table><tr><th>Area</th><th>Before</th><th>After</th></tr>
+<tr><td>Homepage</td><td>Many banners and sections</td><td>One hero, chips, product grid</td></tr>
+<tr><td>Colour</td><td>Orange and many accents</td><td>Green base, saffron for deals</td></tr>
+<tr><td>Product card</td><td>Crowded with badges</td><td>Photo, name, price, one tag</td></tr>
+<tr><td>Mobile nav</td><td>Menu hard to reach</td><td>Bottom tab bar, sticky search</td></tr>
+<tr><td>Checkout</td><td>Costs shown late</td><td>Sticky summary with delivery cost</td></tr></table></div>
+<p style="margin-top:20px"><a class="btn" href="#website">View website redesign</a> <a class="btn alt" href="#app">View mobile app redesign</a></p>
+<p style="color:var(--mut);font-size:.9rem">This is an independent student concept. Daraz is a trademark of its owner. Prototype data is placeholder content.</p>
+</section>
+
+<section id="website">
+<h1>Website redesign</h1>
+<p>Interactive concept of the new homepage. Tap a category to filter the products.</p>
+<div class="site">
+<div class="hd"><span class="logo">Daraz</span><input type="search" placeholder="Search for products, brands and shops" aria-label="Search"><button class="btn alt">Account</button><button class="btn" id="cb">Cart (0)</button></div>
+<div class="cats" id="cats"></div>
+<div class="hero"><div><h2>Winter sale is on</h2><p>Up to 40% off jackets, heaters and blankets. Delivery in 3 days.</p></div><button class="btn">Shop the sale</button></div>
+<div class="pg" id="pg"></div>
+<div class="hd" style="border-top:1px solid var(--ln);border-bottom:0;justify-content:space-around;color:var(--mut)"><span>Cash on delivery</span><span>7-day returns</span><span>Secure payment</span></div>
+</div>
+</section>
+
+<section id="app">
+<h1>Mobile app redesign</h1>
+<p>Tap the tab bar and buttons to move through the flow: browse, choose, buy.</p>
+<div class="ph"><div class="sc" id="sc"></div>
+<div class="tb" id="tb"><button data-s="home" class="on">Home</button><button data-s="prod">Product</button><button data-s="cart">Cart</button></div></div>
+</section>
+</div>
+
+<script>
+var D=[["Winter jacket","Rs 4,999","Rs 6,500",1,"Fashion"],["Room heater","Rs 7,499","Rs 9,000",1,"Home"],["Wireless earbuds","Rs 3,299","Rs 4,500",1,"Electronics"],["Blanket","Rs 2,199","",0,"Home"],["Sneakers","Rs 3,999","",0,"Fashion"],["Smart watch","Rs 5,499","Rs 7,000",1,"Electronics"]];
+var C=["All","Fashion","Electronics","Home"],cur="All",cart=0,CL=["#9fc9bb","#f2c98a","#b9c7e0","#d6c0a8","#c4d8a8","#e0b9b9"];
+function sec(id){document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===id)});
+document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)})}
+function route(){var h=location.hash.slice(1);sec(['report','website','app'].indexOf(h)>-1?h:'report')}
+window.addEventListener('hashchange',route);route();
+function draw(){var c=document.getElementById('cats');c.innerHTML='';C.forEach(function(n){var b=document.createElement('button');b.textContent=n;if(n===cur)b.className='on';b.onclick=function(){cur=n;draw()};c.appendChild(b)});
+var g=document.getElementById('pg');g.innerHTML='';D.forEach(function(d,i){if(cur!=='All'&&d[4]!==cur)return;var e=document.createElement('div');e.className='p';
+e.innerHTML='<i style="background:'+CL[i]+'"></i><strong>'+d[0]+'</strong>'+d[1]+' '+(d[2]?'<s>'+d[2]+'</s> <span class="tag">Deal</span>':'')+'<br>';
+var b=document.createElement('button');b.className='btn';b.style.cssText='margin-top:8px;padding:6px 12px;font-size:.9rem';b.textContent='Add to cart';b.onclick=function(){cart++;document.getElementById('cb').textContent='Cart ('+cart+')';b.textContent='Added'};e.appendChild(b);g.appendChild(e)})}
+draw();
+var S={home:'<div class="bar"><input style="flex:1;padding:10px 14px;border:1px solid var(--ln);border-radius:999px;background:var(--sf);color:var(--ink);font:inherit" placeholder="Search products" aria-label="Search"></div><p style="margin:10px 0 4px">'+C.map(function(x){return '<span class="chip">'+x+'</span>'}).join('')+'</p><div style="background:var(--pri);color:var(--onpri);border-radius:12px;padding:16px;margin:8px 0"><h3 style="margin:0">Winter sale</h3>Up to 40% off<br><button class="btn" style="background:var(--acc);color:#2a1800;margin-top:8px;padding:6px 12px">Shop now</button></div><h3>Popular today</h3>'+D.slice(0,3).map(function(d,i){return '<div class="row"><span>'+d[0]+'</span><strong>'+d[1]+'</strong></div>'}).join('')+'<button class="btn" style="width:100%;margin-top:12px" data-go="prod">View jacket</button>',
+prod:'<div style="height:170px;border-radius:12px;background:#9fc9bb;margin-bottom:10px"></div><h3>Winter jacket</h3><p style="margin:0"><strong style="font-size:1.3rem">Rs 4,999</strong> <s style="color:var(--mut)">Rs 6,500</s> <span class="tag">Deal</span></p><p style="margin:6px 0">Size: <span class="chip">S</span><span class="chip">M</span><span class="chip">L</span></p><p style="color:var(--mut);font-size:.9rem;margin:6px 0">Delivery by Friday. Cash on delivery. 7-day returns.</p><button class="btn" style="width:100%" data-go="cart" data-add="1">Add to cart</button>',
+cart:'<h3>Your cart</h3><div id="ci"></div><div class="row"><span>Delivery</span><span>Rs 150</span></div><div class="row"><strong>Total</strong><strong id="tt"></strong></div><p style="color:var(--mut);font-size:.9rem">Pay with cash on delivery or card.</p><button class="btn" style="width:100%" id="po">Place order</button>'};
+var items=0;
+function show(k){var s=document.getElementById('sc');s.innerHTML=S[k];document.querySelectorAll('#tb button').forEach(function(b){b.classList.toggle('on',b.dataset.s===k)});
+if(k==='cart'){document.getElementById('ci').innerHTML=items?'<div class="row"><span>Winter jacket x'+items+'</span><span>Rs '+(4999*items).toLocaleString()+'</span></div>':'<p>Your cart is empty. Add something from Home.</p>';document.getElementById('tt').textContent='Rs '+(items?4999*items+150:0).toLocaleString();
+document.getElementById('po').onclick=function(){this.textContent='Order placed';items=0}}
+s.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){if(b.dataset.add)items++;show(b.dataset.go)}})}
+document.querySelectorAll('#tb button').forEach(function(b){b.onclick=function(){show(b.dataset.s)}});show('home');
+</script>
+</body>
+</html>
